@@ -1,0 +1,13 @@
+[
+  {
+    "context": ["/ftp", "/ftp/"],
+    "target": "https://ftp.tee.com.bd",
+    "secure": false,
+    "changeOrigin": true,
+    "ws": false,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/ftp": ""
+    }
+  }
+]

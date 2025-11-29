@@ -1,0 +1,103 @@
+<div class="footer-area">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-logo-area wow animate__fadeInUp animate__delay-1s">
+        <div class="footer-logo">
+          <img ngSrc="/tee-final-logo-horizontal3-9c39.webp" alt="" height="581" width="680">
+        </div>
+        <div class="app">
+          <h3 style="margin-top: 10px">আমাদের মোবাইল অ্যাপ ডাউনলোড করুন</h3>
+          <ul>
+            <li>
+              <a href="{{shopInformation?.downloadUrls[0]?.value}}">
+                <img ngSrc="/google-play-white.webp" width="156" height="49" alt="">
+              </a>
+            </li>
+            <li>
+              <a href="{{shopInformation?.downloadUrls[1]?.value}}">
+                <img ngSrc="/ios-store-icon-1695731704002-c598.webp" width="156" height="49" alt="">
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-link wow animate__fadeInUp animate__delay-2s">
+        <div class="footer-title">
+          <h3>কোম্পানি</h3>
+        </div>
+        <ul>
+          <li><a routerLink="/pages/about-us">আমাদের সম্পর্কে </a></li>
+          <li><a routerLink="/pages/privacy-policy">প্রাইভেসি পলিসি</a></li>
+          <li><a routerLink="/pages/return-&-refund-policy">রিফান্ড পলিসি</a></li>
+        </ul>
+      </div>
+      <div class="footer-link wow animate__fadeInUp animate__delay-3s">
+        <div class="footer-title">
+          <h3>অন্যান্য</h3>
+        </div>
+        <ul>
+          <li><a routerLink="/blogs">ব্লগ</a></li>
+          <li><strong>ঠিকানা: </strong><a>{{shopInformation?.addresses[0]?.value}}</a></li>
+          <li><a href="https://maps.app.goo.gl/tVN3cJ41Q3v6CAJk9">ম্যাপ</a></li>
+        </ul>
+      </div>
+      <div class="footer-address wow animate__fadeInUp animate__delay-4s">
+        <div class="footer-title">
+          <h3>আমাদের যোগাযোগ মাধ্যম</h3>
+        </div>
+        <div class="adress-info">
+          <ul>
+            <li><strong>Contact:</strong> <a href="tel:{{shopInformation?.phones[0]?.value}}">
+                {{shopInformation?.phones[0]?.value}}</a> (7AM - 10PM)</li>
+            <li><strong>SMS: </strong> <a href="https://wa.me/{{shopInformation?.phones[0]?.value}}">Whatsapp করুন</a>
+            </li>
+            <li><strong>Email:</strong> <a
+                href="mailto:{{shopInformation?.emails[0]?.value}}">{{shopInformation?.emails[0]?.value}}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="social-media">
+          <p>Social Media Links</p>
+          <ul>
+            <li>
+              <a class="facebook" href="{{shopInformation?.socialLinks[0]?.value}}" target="_blank">
+                <fa-icon [icon]="faFacebookF"></fa-icon>
+              </a>
+            </li>
+            <li>
+              <a class="youtube" href="{{shopInformation?.socialLinks[1]?.value}}" target="_blank">
+                <fa-icon [icon]="faYoutube"></fa-icon>
+              </a>
+            </li>
+            <li>
+              <a class="instagram" href="{{shopInformation?.socialLinks[2]?.value}}" target="_blank">
+                <fa-icon [icon]="faInstagram"></fa-icon>
+              </a>
+            </li>
+            <li>
+              <a class="twitter" href="{{shopInformation?.socialLinks[3]?.value}}" target="_blank">
+                <fa-icon [icon]="faTiktok"></fa-icon>
+              </a>
+            </li>
+            <li>
+              <a class="linkedin-in" href="{{shopInformation?.socialLinks[4]?.value}}" target="_blank">
+                <fa-icon [icon]="faLinkedinIn"></fa-icon>
+              </a>
+            </li>
+
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="ntt">
+  <div class="container">
+    <p>স্বত্ব © ২০১৫-২০২৪ {{shopInformation?.siteName}} কর্তৃক সর্বস্বত্ব সংরক্ষিত</p>
+    <p class="softlab" ><span>Developed by</span> <a  href="https://softlabit.com" target="_blank">SOFTLAB IT</a></p>
+  </div>
+</div>

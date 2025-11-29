@@ -1,0 +1,216 @@
+<div class="footer-marquee">
+  <marquee width="100%" direction="left">
+    <!-- jhjgfdhv fgfvsf hgfdj -->
+    {{ shopInformation?.news}}
+  </marquee>
+</div>
+
+
+<div class="header-area" [ngClass]="{ fixed: isHeaderFixed }">
+  <div class="container">
+    <div class="header-main">
+      <a class="logo" routerLink="/">
+        <img *ngIf="shopInformation?.siteLogo" [ngSrc]="shopInformation?.siteLogo | imgCtrl : 'filename'"
+          [ngSrcset]="rawSrcset" [width]="shopInformation?.siteLogo | imgCtrl : 'width'"
+          [height]="shopInformation?.siteLogo | imgCtrl : 'height'" sizes="(max-width: 768px) 50vw, 25vw" alt="">
+      </a>
+      <div class="search-area" [ngClass]="{ 'd-block': isHeaderFixed, 'active-search': isShowSearch }">
+        <div class="search">
+          <div class="search-btn">
+            <button>
+              <svg xmlns="http://www.w3.org/2000/svg" width="27" height="24" fill="none" viewBox="0 0 27 24">
+                <path fill="#fff" d="M0 0H26.514V23.99H0z"></path>
+                <path fill="#111827"
+                  d="M21.247 20.065l-2.83-2.82a6.59 6.59 0 001.407-4.078 6.657 6.657 0 10-6.657 6.657 6.59 6.59 0 004.077-1.407l2.82 2.83a.834.834 0 001.365-.271.833.833 0 00-.182-.911zM8.174 13.167a4.993 4.993 0 119.985 0 4.993 4.993 0 01-9.985 0z">
+                </path>
+                <path fill="#F1844C"
+                  d="M3.875.975l1.238 1.807c.33.481.853.794 1.433.857l2.178.236-1.807 1.239c-.481.33-.794.852-.857 1.432l-.237 2.178-1.238-1.807a1.998 1.998 0 00-1.432-.857L.974 5.824l1.808-1.239c.48-.33.794-.853.857-1.432L3.875.975zM8.59 19.77l-.337.54a1.998 1.998 0 00-.21 1.656l.19.607-.54-.337a1.998 1.998 0 00-1.655-.21l-.607.19.337-.54c.308-.494.385-1.099.21-1.655l-.19-.607.54.337c.494.308 1.099.385 1.655.21l.607-.19zM23.575 6.068l.223 1.396c.092.576.43 1.083.927 1.388l1.205.74-1.396.222a1.998 1.998 0 00-1.388.928l-.74 1.204-.222-1.396a1.997 1.997 0 00-.927-1.387l-1.205-.74 1.396-.223a1.997 1.997 0 001.388-.927l.74-1.205z">
+                </path>
+              </svg>
+            </button>
+          </div>
+          <div class="search-input">
+            <form #searchForm="ngForm">
+              <input #searchInput id="searchInput" class="tw" type="text" [placeholder]="placeValue"
+                (focus)="handleFocus($event)" (blur)="handleBlur()" name="searchTerm" autocomplete="off" ngModel
+                required (keydown.enter)="onSearchNavigate()" />
+            </form>
+          </div>
+        </div>
+        <ul id="auto-suggestion" class="auto-complete-box"
+          [ngClass]="searchProducts?.length > 0 && isOpen ? 'active' : ''" (click)="$event.stopPropagation()">
+          <ng-container *ngFor="let data of searchProducts">
+            <li class="list-view" (click)="onSelectItem(data); $event.stopPropagation()">
+              <div class="search-result-left">
+                <div class="result-product-img">
+                  <img class="img-thumb" [src]="
+                      data?.bannerImage
+                        ? data?.bannerImage
+                        : '/assets/images/placeholder/test.png'
+                    " />
+                </div>
+                <div class="desc">
+                  <h3>{{ data?.name }}</h3>
+                </div>
+              </div>
+              <div class="price">
+                <h5> ৳{{ data | price : "salePrice" : (data.isMultiplePrice ? data.prices[0] : null) }} </h5>
+              </div>
+            </li>
+          </ng-container>
+        </ul>
+      </div>
+
+      <div class="menu-area">
+        <ul>
+          <li *ngFor="let c of categories">
+            <a routerLink="/courses" [queryParams]="{ category: c.slug }">{{ c?.name }}
+              <span *ngIf="
+                  (subCategory | filter : c?._id) &&
+                  (subCategory | filter : c?._id).length > 0
+                "><fa-icon [icon]="faAngleDown"></fa-icon>
+              </span>
+            </a>
+            <div class="sub-menu" *ngIf="
+                (subCategory | filter : c?._id) &&
+                (subCategory | filter : c?._id).length > 0
+              ">
+              <ul>
+                <li *ngFor="let d of subCategory | filter : c?._id" routerLink="/courses"
+                  [queryParams]="{ category: c.slug, subCategory: d?.slug }">
+                  <span>{{ d?.name }}</span>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li><a routerLink="/blogs">Blog</a></li>
+          <li><a routerLink="/notice">Notice</a></li>
+          <li><a routerLink="/shop">TEE-Shop</a></li>
+        </ul>
+      </div>
+
+      <div class="other-info">
+        <ul>
+          <li class="menu-bar" (click)="slideMenuActive()">
+            <span>
+              <svg _ngcontent-serverApp-c73="" width="15" height="14" viewBox="0 0 21 17" fill="none"
+                xmlns="http://www.w3.org/2000/svg" class="svg-font">
+                <path _ngcontent-serverApp-c73=""
+                  d="M0.731112 7.3335H13.2689C13.6727 7.3335 14 7.75435 14 8.2735V8.3935C14 8.91264 13.6727 9.3335 13.2689 9.3335H0.731112C0.32733 9.3335 0 8.91264 0 8.3935V8.2735C0 7.75435 0.32733 7.3335 0.731112 7.3335Z"
+                  fill="#231F20"></path>
+                <path _ngcontent-serverApp-c73=""
+                  d="M1.09667 14.3335H19.9033C20.509 14.3335 21 14.8245 21 15.4302V15.5702C21 16.1758 20.509 16.6668 19.9033 16.6668H1.09667C0.490995 16.6668 0 16.1758 0 15.5702V15.4302C0 14.8245 0.490995 14.3335 1.09667 14.3335Z"
+                  fill="#231F20"></path>
+                <path _ngcontent-serverApp-c73=""
+                  d="M1.09667 0H19.9033C20.509 0 21 0.490995 21 1.09667V1.23667C21 1.84234 20.509 2.33333 19.9033 2.33333H1.09667C0.490995 2.33333 0 1.84234 0 1.23667V1.09667C0 0.490995 0.490995 0 1.09667 0Z"
+                  fill="#231F20"></path>
+              </svg>
+            </span>
+          </li>
+
+          <li class="search-icon" (click)="onShowToggleSearch()" style="cursor: pointer">
+            <span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="27" height="24" fill="none" viewBox="0 0 27 24">
+                <path fill="#fff" d="M0 0H26.514V23.99H0z"></path>
+                <path fill="#111827"
+                  d="M21.247 20.065l-2.83-2.82a6.59 6.59 0 001.407-4.078 6.657 6.657 0 10-6.657 6.657 6.59 6.59 0 004.077-1.407l2.82 2.83a.834.834 0 001.365-.271.833.833 0 00-.182-.911zM8.174 13.167a4.993 4.993 0 119.985 0 4.993 4.993 0 01-9.985 0z">
+                </path>
+                <path fill="#F1844C"
+                  d="M3.875.975l1.238 1.807c.33.481.853.794 1.433.857l2.178.236-1.807 1.239c-.481.33-.794.852-.857 1.432l-.237 2.178-1.238-1.807a1.998 1.998 0 00-1.432-.857L.974 5.824l1.808-1.239c.48-.33.794-.853.857-1.432L3.875.975zM8.59 19.77l-.337.54a1.998 1.998 0 00-.21 1.656l.19.607-.54-.337a1.998 1.998 0 00-1.655-.21l-.607.19.337-.54c.308-.494.385-1.099.21-1.655l-.19-.607.54.337c.494.308 1.099.385 1.655.21l.607-.19zM23.575 6.068l.223 1.396c.092.576.43 1.083.927 1.388l1.205.74-1.396.222a1.998 1.998 0 00-1.388.928l-.74 1.204-.222-1.396a1.997 1.997 0 00-.927-1.387l-1.205-.74 1.396-.223a1.997 1.997 0 001.388-.927l.74-1.205z">
+                </path>
+              </svg>
+            </span>
+          </li>
+
+          <li class="call-icon">
+            <a routerLink="/courses" [queryParams]="{ type: 'live-course' }">
+              <fa-icon [icon]="faVideoCamera"></fa-icon></a>
+          </li>
+          <li class="call" style="width: 117px">
+            <a routerLink="/courses" [queryParams]="{ type: 'live-course' }">
+              <fa-icon [icon]="faVideoCamera"></fa-icon> Live Class</a>
+          </li>
+<!--          <li class="log">-->
+<!--            <a routerLink="/login">{{ userService.getUserStatus() ? "My Account" : "Login" }}</a>-->
+<!--          </li> -->
+
+          <li class="log">
+            <a routerLink="/login">{{ userService.getUserStatus() ? "My Account" : "Login" }}</a>
+          </li>
+
+          <li class="menu-cart pc" *ngIf="carts?.length">
+            <!--            <a (click)="onCartSideToggling()">-->
+          <a (click)="onCartPageRedirect()">
+              <img
+                src="./assets/images/brand/icon/bag.svg"
+                alt=""
+                style="max-width: 24px"
+              />
+              <span>ক্রয় তালিকা</span>
+            </a>
+            <span
+              class="cart-quantity"
+              style="background-color: #c82027"
+              *ngIf="carts?.length"
+            >{{ carts?.length }}</span
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-slide-menu #slide></app-slide-menu>
+
+
+<div class="bottom-nav">
+  <ul>
+    <li>
+      <a routerLink="/">
+        <span><i class="fa fa-home"></i></span>
+        <h4>স্টাডি হোম</h4>
+      </a>
+    </li>
+    <li>
+      <a routerLink="/courses">
+        <span><i class="fas fa-list"></i></span>
+        <h4>কোর্স</h4>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/blogs">
+        <span><i class="fa fa-pencil"></i></span>
+        <h4>ব্লগ</h4>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/account">
+        <span><i class="fa fa-user"></i></span>
+        <h4> {{userService.getUserStatus() ? 'প্রোফাইল':'লগ-ইন'}}</h4>
+      </a>
+    </li>
+
+    <li class="menu-cart mobile">
+      <!--            <a (click)="onCartSideToggling()">-->
+      <a (click)="onCartPageRedirect()">
+        <img
+          src="./assets/images/brand/icon/bag.svg"
+          alt=""
+          style="max-width: 24px"
+        />
+        <span>ক্রয় তালিকা</span>
+      </a>
+      <span
+        class="cart-quantity"
+        style="background-color: #c82027"
+        *ngIf="carts?.length"
+      >{{ carts?.length }}</span
+      >
+    </li>
+
+  </ul>
+</div>
+<!-- END Mobile Bottom Nav -->
